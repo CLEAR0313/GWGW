@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>恋愛 花タイプ診断</title>
+
+<style>
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background: linear-gradient(135deg,#4b0044,#ff66c4);
+  color:#fff;
+  padding:20px;
+}
+.container{
+  max-width:640px;
+  margin:auto;
+}
+.question{
+  margin-bottom:20px;
+}
+button{
+  background:#ff4da6;
+  color:#fff;
+  border:none;
+  padding:14px 24px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.result{
+  margin-top:30px;
+  background:#fff;
+  color:#333;
+  padding:22px;
+  border-radius:16px;
+  line-height:1.8;
+}
+h2{
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌸恋愛「花タイプ診断」</h2>
+
+<form id="quiz">
+
+<!-- ☆ -->
+<div class="question">
+<p>Q1 恋をすると考える時間が多い？</p>
+<label><input type="radio" name="q1" value="A">はい</label>
+<label><input type="radio" name="q1" value="B">どちらでも</label>
+<label><input type="radio" name="q1" value="C">いいえ</label>
+</div>
+
+<div class="question">
+<p>Q2 話し合いは大事？</p>
+<label><input type="radio" name="q2" value="A">はい</label>
+<label><input type="radio" name="q2" value="B">どちらでも</label>
+<label><input type="radio" name="q2" value="C">いいえ</label>
+</div>
+
+<div class="question">
+<p>Q3 好きな人を優先する？</p>
+<label><input type="radio" name="q3" value="A">はい</label>
+<label><input type="radio" name="q3" value="B">どちらでも</label>
+<label><input type="radio" name="q3" value="C">いいえ</label>
+</div>
+
+<!-- ♡ -->
+<div class="question">
+<p>Q4 連絡はこまめな方が安心？</p>
+<label><input type="radio" name="q4" value="A">はい</label>
+<label><input type="radio" name="q4" value="B">どちらでも</label>
+<label><input type="radio" name="q4" value="C">いいえ</label>
+</div>
+
+<div class="question">
+<p>Q5 会えないと不安？</p>
+<label><input type="radio" name="q5" value="A">はい</label>
+<label><input type="radio" name="q5" value="B">どちらでも</label>
+<label><input type="radio" name="q5" value="C">いいえ</label>
+</div>
+
+<div class="question">
+<p>Q6 一緒にいる時間は多い方がいい？</p>
+<label><input type="radio" name="q6" value="A">はい</label>
+<label><input type="radio" name="q6" value="B">どちらでも</label>
+<label><input type="radio" name="q6" value="C">いいえ</label>
+</div>
+
+<div style="text-align:center;">
+<button type="button" onclick="calculate()">診断する</button>
+</div>
+
+</form>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+function getMost(arr){
+  const count={A:0,B:0,C:0};
+  arr.forEach(v=>{ if(v) count[v]++; });
+  return Object.keys(count).reduce((a,b)=>count[a]>count[b]?a:b);
+}
+
+function calculate(){
+
+  const star=getMost([
+    document.querySelector('input[name="q1"]:checked')?.value,
+    document.querySelector('input[name="q2"]:checked')?.value,
+    document.querySelector('input[name="q3"]:checked')?.value
+  ]);
+
+  const heart=getMost([
+    document.querySelector('input[name="q4"]:checked')?.value,
+    document.querySelector('input[name="q5"]:checked')?.value,
+    document.querySelector('input[name="q6"]:checked')?.value
+  ]);
+
+  if(!star || !heart){
+    document.getElementById("result").innerHTML="すべて回答してください";
+    return;
+  }
+
+  const key=star+heart;
+
+  const results={
+
+"AA":`
+<h3>🥀バラタイプ</h3>
+愛が深く、一途で情熱的な恋をするあなた。<br><br>
+
+👉この続きが重要<br>
+<strong>相手はあなたの愛をどう感じている？</strong>
+
+<hr>
+
+愛が深く、まっすぐで一度好きになると揺らぎにくいタイプ<br>
+恋の始まり：直感で一気に燃え上がる<br>
+長所：一途・情熱的<br>
+短所：不安から依存しやすい<br><br>
+
+✅貴方の愛の熱量、相手はどう感じてる？
+`,
+
+"AB":`
+<h3>🏵️ガーベラタイプ</h3>
+誠実で優しく、バランスの良い恋愛タイプ<br><br>
+
+👉この続きが重要<br>
+<strong>あなたの優しさ、どう受け取られてる？</strong>
+
+<hr>
+
+まじめで前向きな恋愛<br>
+長所：優しさ・支える力<br>
+短所：尽くしすぎる<br><br>
+
+✅優しさは正しく伝わってる？
+`,
+
+"AC":`
+<h3>🌺ダリアタイプ</h3>
+静かに深く愛する大人タイプ<br><br>
+
+👉この続きが重要<br>
+<strong>気持ちはちゃんと伝わってる？</strong>
+
+<hr>
+
+慎重で信頼重視<br>
+長所：深い愛<br>
+短所：感情が見えにくい<br><br>
+
+✅本音は伝わってる？
+`,
+
+"BA":`
+<h3>🪻ラベンダータイプ</h3>
+癒しと優しさの恋愛<br><br>
+
+👉この続きが重要<br>
+<strong>もっと求められてることは？</strong>
+
+<hr>
+
+穏やかで寄り添う<br>
+長所：癒し<br>
+短所：自己犠牲<br><br>
+
+✅本当はどう思われてる？
+`,
+
+"BB":`
+<h3>🌼コスモスタイプ</h3>
+自然体で安定した恋<br><br>
+
+👉この続きが重要<br>
+<strong>相手は満足してる？</strong>
+
+<hr>
+
+バランス型<br>
+長所：安定<br>
+短所：流されやすい<br><br>
+
+✅今の関係どう思われてる？
+`,
+
+"BC":`
+<h3>🪷アザミタイプ</h3>
+慎重で距離感重視<br><br>
+
+👉この続きが重要<br>
+<strong>距離、どう感じられてる？</strong>
+
+<hr>
+
+防御的な恋<br>
+長所：誠実<br>
+短所：距離を取りすぎる<br><br>
+
+✅距離感の本音は？
+`,
+
+"CA":`
+<h3>🌻ひまわりタイプ</h3>
+明るくポジティブな恋<br><br>
+
+👉この続きが重要<br>
+<strong>その素直さどう見られてる？</strong>
+
+<hr>
+
+直感型<br>
+長所：明るさ<br>
+短所：勢い重視<br><br>
+
+✅相手の本音は？
+`,
+
+"CB":`
+<h3>🌷チューリップタイプ</h3>
+自然体で柔らかい恋<br><br>
+
+👉この続きが重要<br>
+<strong>本気度は伝わってる？</strong>
+
+<hr>
+
+親しみやすい<br>
+長所：可愛げ<br>
+短所：深い関係苦手<br><br>
+
+✅本気度どう見られてる？
+`,
+
+"CC":`
+<h3>🌸さくらタイプ</h3>
+繊細で自由な恋<br><br>
+
+👉この続きが重要<br>
+<strong>どれくらい理解されてる？</strong>
+
+<hr>
+
+繊細で独立<br>
+長所：個性<br>
+短所：本音が見えにくい<br><br>
+
+✅本当はどう思われてる？
+`
+  };
+
+  document.getElementById("result").innerHTML=`
+  ${results[key]}
+
+  <br><br>
+
+  <div style="text-align:center;">
+    <a href="https://app-clear.com"
+       style="background:#ff4da6;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;">
+       ▶ 今すぐ相手の本音を聞く
+    </a>
+  </div>
+
+  <div style="margin-top:12px;font-size:12px;text-align:center;">
+    ※この結果は一部です
+  </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
